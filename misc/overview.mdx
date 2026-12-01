@@ -1,0 +1,33 @@
+---
+title: Delivery and PDF guides
+sidebarTitle: Overview
+description: Choose where a generated file goes, how your integration receives it, and which settings travel with the PDF.
+---
+
+## Export to your Bucket
+
+DocKiln keeps output in private workspace storage by default. To write to a bucket you own, configure one destination in **Settings → Object storage delivery**, then set `"delivery": "object"` on the jobs you want to send there. Bucket setup requires a signed-in session. A server-side workspace API key can submit the jobs.
+
+### Amazon S3
+
+Use the bucket's AWS region and a scoped IAM access key. [Export to AWS S3](/misc/buckets/aws-s3).
+
+### Google Cloud Storage
+
+Use a dedicated service account for the destination bucket. This customer destination is available in the 1.1 review build. [Save to Google Cloud Storage](/misc/buckets/google-cloud-storage).
+
+### Cloudflare R2
+
+Use bucket-scoped S3 API credentials and the Cloudflare account ID. This destination is available in the 1.1 review build. [Save to Cloudflare R2](/misc/buckets/cloudflare-r2).
+
+## Requests and responses
+
+[Get an API key](/misc/getting-an-api-key) for your server, then [choose a response mode](/misc/varying-responses). Use the [response headers](/misc/response-headers) to find an accepted job and diagnose throttling. For event-driven integrations, [verify webhook events](/misc/webhook-events) before processing them.
+
+## PDF layout
+
+[Set margins](/misc/margins) to reserve space around the body. [Render headers and footers](/misc/header-footer) for repeated labels and page numbers.
+
+## PDF processing
+
+[Protect a PDF](/misc/protection) to require an opening password or set reader permissions. [Add a watermark](/misc/watermark) to mark each page of a review copy. Both options require the 1.1 review build.

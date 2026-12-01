@@ -4,9 +4,10 @@ Public documentation source for DocKiln, hosted on Mintlify. The application sou
 
 ## Edit and validate
 
-Edit the Markdown/MDX articles and `docs.json`. The OpenAPI document generates the API playground. Use Node.js 24 and the Mintlify CLI:
+Edit the Markdown/MDX articles and `docs.json`. The API reference uses one MDX pointer per OpenAPI operation. Keep each existing page path stable when its title changes. When adding an operation, add its pointer to the matching subgroup in `docs.json` and link it from `api.mdx`. The schema supplies the request details and interactive playground. Use Node.js 24 and the Mintlify CLI:
 
 ```sh
+node scripts/check-reference.mjs
 npx mint@latest validate
 npx mint@latest broken-links
 npx mint@latest dev

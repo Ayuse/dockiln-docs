@@ -1,0 +1,25 @@
+---
+title: Saving to Google Cloud Storage
+description: Configure a customer-owned Google Cloud Storage bucket as a workspace destination in DocKiln 1.1.
+---
+
+## Connect a customer bucket
+
+In the 1.1 review build, customer bucket delivery uses credentials configured by your workspace. The operator's `GCS_BUCKET` setting controls default application storage separately.
+
+1. Choose a private bucket and a dedicated Google service account. Grant object creation and reading on the intended destination. Overwriting existing objects or removing expired output also requires object deletion permission.
+2. In **Settings → Object storage delivery**, select Google Cloud Storage. Enter the bucket, project ID, service account email (`client_email` in a Google key file) and RSA PEM private key (`private_key`). Supply the key with its line breaks. Keep the original key file in your secret store.
+3. Optionally enter a prefix such as `reports/` and save. The [settings API](/api-reference/configure-encrypted-s3-destination) accepts `provider: "gcs"`, `bucket`, `prefix`, `projectId`, `clientEmail` and `privateKey`. The private key is encrypted and omitted when you read the setting.
+
+## Verify delivery
+
+Post the following to [document generation](/api-reference/queue-generation).
+
+```json
+{
+  "html": "<h1>Monthly report</h1><p>Sample export to Cloud Storage.</p>",
+  "delivery": "object"
+}
+```
+
+Poll until the job completes. With the prefix above, look for `reports/<workspace-id>/<job-id>.pdf`. Download through DocKiln or request an [expiring link](/api-reference/sign-private-s3-download-for-five-minutes). If writing succeeds but the link cannot read the object, inspect the signing account's object-read permission. Keep public access prevention enabled for private documents.

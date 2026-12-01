@@ -28,15 +28,118 @@
         ]
       },
       {
-        "group": "Reference",
+        "group": "API reference",
         "pages": [
           "api",
-          "deployment"
+          {
+            "group": "Document generation",
+            "pages": [
+              "api-reference/document-history",
+              "api-reference/queue-generation",
+              "api-reference/poll-generation-status",
+              "api-reference/download-generated-file",
+              "api-reference/download-generated-file-1",
+              "api-reference/sign-private-s3-download-for-five-minutes",
+              "api-reference/preview-private-open-graph-image",
+              "api-reference/queue-up-to-eight-independently-validated-documents"
+            ]
+          },
+          {
+            "group": "Templates",
+            "pages": [
+              "api-reference/starter-layouts",
+              "api-reference/list-workspace-templates",
+              "api-reference/create-draft",
+              "api-reference/read-draft",
+              "api-reference/save-draft",
+              "api-reference/delete-a-workspace-template-and-its-versions",
+              "api-reference/snapshot-current-draft",
+              "api-reference/published-snapshots",
+              "api-reference/download-published-html-source",
+              "api-reference/download-html-filled-with-json-data"
+            ]
+          },
+          {
+            "group": "Accounts and sessions",
+            "pages": [
+              "api-reference/register",
+              "api-reference/login",
+              "api-reference/end-session",
+              "api-reference/account-identity"
+            ]
+          },
+          {
+            "group": "API keys",
+            "pages": [
+              "api-reference/list-key-labels",
+              "api-reference/create-key-and-show-its-secret-once",
+              "api-reference/revoke-key",
+              "api-reference/rename-enable-or-disable-a-key"
+            ]
+          },
+          {
+            "group": "Webhooks",
+            "pages": [
+              "api-reference/endpoint-and-delivery-history",
+              "api-reference/set-endpoint-and-rotate-secret",
+              "api-reference/disable-webhook"
+            ]
+          },
+          {
+            "group": "Bucket delivery",
+            "pages": [
+              "api-reference/read-destination-metadata",
+              "api-reference/configure-encrypted-s3-destination",
+              "api-reference/disable-destination-for-future-jobs"
+            ]
+          },
+          {
+            "group": "Usage and billing",
+            "pages": [
+              "api-reference/monthly-usage",
+              "api-reference/create-stripe-test-checkout",
+              "api-reference/list-the-last-100-workspace-requests",
+              "api-reference/inspect-redacted-request-metadata",
+              "api-reference/inspect-utc-monthly-allowances-and-rate-limit",
+              "api-reference/read-up-to-25-linked-stripe-test-invoices"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "api-reference/provider-configuration-status",
+              "api-reference/generate-a-structured-draft"
+            ]
+          }
         ]
       },
       {
-        "group": "API playground",
-        "openapi": "openapi.json"
+        "group": "Misc",
+        "pages": [
+          "misc/overview",
+          {
+            "group": "Export to your Bucket",
+            "pages": [
+              "misc/buckets/aws-s3",
+              "misc/buckets/google-cloud-storage",
+              "misc/buckets/cloudflare-r2"
+            ]
+          },
+          "misc/varying-responses",
+          "misc/getting-an-api-key",
+          "misc/webhook-events",
+          "misc/response-headers",
+          "misc/header-footer",
+          "misc/margins",
+          "misc/protection",
+          "misc/watermark"
+        ]
+      },
+      {
+        "group": "Operations",
+        "pages": [
+          "deployment"
+        ]
       }
     ]
   },

@@ -26,3 +26,7 @@ Delivery retries keep the event ID stable and sign each attempt again. Retries u
 ## Additional customer destinations in the review build
 
 The 1.1 review build adds R2 and customer GCS delivery, expiring outputs and per-job signed callbacks. [Configure private delivery](/pdfshift-migration#protect-and-deliver-output).
+
+## Provider setup and receiver examples
+
+Follow the bucket-specific instructions for [Amazon S3](/misc/buckets/aws-s3), [Google Cloud Storage](/misc/buckets/google-cloud-storage) or [Cloudflare R2](/misc/buckets/cloudflare-r2). The [webhook guide](/misc/webhook-events) includes a Node.js signature verifier.

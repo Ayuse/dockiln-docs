@@ -1,65 +1,110 @@
 ---
 title: API reference
+sidebarTitle: Overview
 description: Look up the REST endpoints, retry rules and responses used by DocKiln clients.
 ---
 
 The paths below come directly from the repository's [OpenAPI specification](/openapi.json). Use the origin of your DocKiln instance. Client requests and errors use JSON. File downloads return binary content.
 
-## Documents and usage
+The reference includes operations from the 1.1 review build. For release-specific details, see the [migration guide](/pdfshift-migration).
 
-| Method | Endpoint |
+## Document generation
+
+Submit a job, follow its status and retrieve the finished file. History returns up to 100 jobs, newest first. Pass a Unix millisecond timestamp as `before` to request earlier records. [Choose a response mode](/misc/varying-responses).
+
+| Operation | Method and path |
 | --- | --- |
-| `GET` | `/v1/usage` |
-| `GET` | `/v1/documents` |
-| `POST` | `/v1/documents` |
-| `GET` | `/v1/documents/{id}` |
-| `GET` | `/v1/documents/{id}/pdf` |
-| `GET` | `/v1/documents/{id}/file` |
-| `GET` | `/v1/documents/{id}/link` |
+| [Document history](/api-reference/document-history) | `GET /v1/documents` |
+| [Queue generation](/api-reference/queue-generation) | `POST /v1/documents` |
+| [Poll generation status](/api-reference/poll-generation-status) | `GET /v1/documents/{id}` |
+| [Download a PDF](/api-reference/download-generated-file) | `GET /v1/documents/{id}/pdf` |
+| [Download a PDF or image](/api-reference/download-generated-file-1) | `GET /v1/documents/{id}/file` |
+| [Create an expiring download link](/api-reference/sign-private-s3-download-for-five-minutes) | `GET /v1/documents/{id}/link` |
+| [Preview private Open Graph image](/api-reference/preview-private-open-graph-image) | `POST /v1/preview-image` |
+| [Queue up to eight independently validated documents](/api-reference/queue-up-to-eight-independently-validated-documents) | `POST /v1/documents/batch` |
 
-History returns up to 100 jobs, newest first. To request older records, pass a Unix millisecond timestamp as the `before` query parameter. The quota counts accepted jobs for the workspace in the current UTC calendar month. Read `GET /v1/usage` for this instance's limit and reset time.
+## Templates
+
+Start from a library layout or save a workspace draft. Publish a snapshot when the layout is ready to use.
+
+| Operation | Method and path |
+| --- | --- |
+| [Starter layouts](/api-reference/starter-layouts) | `GET /v1/library` |
+| [List workspace templates](/api-reference/list-workspace-templates) | `GET /v1/templates` |
+| [Create draft](/api-reference/create-draft) | `POST /v1/templates` |
+| [Read draft](/api-reference/read-draft) | `GET /v1/templates/{id}` |
+| [Save draft](/api-reference/save-draft) | `PUT /v1/templates/{id}` |
+| [Delete a workspace template and its versions](/api-reference/delete-a-workspace-template-and-its-versions) | `DELETE /v1/templates/{id}` |
+| [Snapshot current draft](/api-reference/snapshot-current-draft) | `POST /v1/templates/{id}/publish` |
+| [Published snapshots](/api-reference/published-snapshots) | `GET /v1/templates/{id}/versions` |
+| [Download published HTML source](/api-reference/download-published-html-source) | `GET /v1/templates/{id}/raw` |
+| [Download HTML filled with JSON data](/api-reference/download-html-filled-with-json-data) | `POST /v1/templates/{id}/html` |
+
+## Accounts and sessions
+
+| Operation | Method and path |
+| --- | --- |
+| [Register](/api-reference/register) | `POST /v1/auth/register` |
+| [Login](/api-reference/login) | `POST /v1/auth/login` |
+| [End session](/api-reference/end-session) | `POST /v1/auth/logout` |
+| [Account identity](/api-reference/account-identity) | `GET /v1/account` |
+
+## API keys
+
+Use a signed-in session to manage credentials. [Create and verify a key](/misc/getting-an-api-key).
+
+| Operation | Method and path |
+| --- | --- |
+| [List key labels](/api-reference/list-key-labels) | `GET /v1/keys` |
+| [Create key and show its secret once](/api-reference/create-key-and-show-its-secret-once) | `POST /v1/keys` |
+| [Revoke key](/api-reference/revoke-key) | `DELETE /v1/keys/{id}` |
+| [Rename, enable or disable a key](/api-reference/rename-enable-or-disable-a-key) | `PATCH /v1/keys/{id}` |
+
+## Webhooks
+
+Use a signed-in session for endpoint configuration and delivery history. [Verify incoming events](/misc/webhook-events).
+
+| Operation | Method and path |
+| --- | --- |
+| [Endpoint and delivery history](/api-reference/endpoint-and-delivery-history) | `GET /v1/webhook` |
+| [Set endpoint and rotate secret](/api-reference/set-endpoint-and-rotate-secret) | `PUT /v1/webhook` |
+| [Disable webhook](/api-reference/disable-webhook) | `DELETE /v1/webhook` |
+
+## Bucket delivery
+
+Use a signed-in session to configure a customer destination. [Choose a bucket provider](/misc/overview#export-to-your-bucket).
+
+| Operation | Method and path |
+| --- | --- |
+| [Read destination metadata](/api-reference/read-destination-metadata) | `GET /v1/storage` |
+| [Configure a private bucket](/api-reference/configure-encrypted-s3-destination) | `PUT /v1/storage` |
+| [Disable destination for future jobs](/api-reference/disable-destination-for-future-jobs) | `DELETE /v1/storage` |
+
+## Usage and billing
+
+Usage counts accepted jobs in the current UTC calendar month. Stripe operations require test credentials.
+
+| Operation | Method and path |
+| --- | --- |
+| [Monthly usage](/api-reference/monthly-usage) | `GET /v1/usage` |
+| [Create Stripe test checkout](/api-reference/create-stripe-test-checkout) | `POST /v1/billing/test-checkout` |
+| [List the last 100 workspace requests](/api-reference/list-the-last-100-workspace-requests) | `GET /v1/logs` |
+| [Inspect redacted request metadata](/api-reference/inspect-redacted-request-metadata) | `GET /v1/logs/{id}` |
+| [Inspect UTC monthly allowances and rate limit](/api-reference/inspect-utc-monthly-allowances-and-rate-limit) | `GET /v1/plan` |
+| [Read up to 25 linked Stripe test invoices](/api-reference/read-up-to-25-linked-stripe-test-invoices) | `GET /v1/billing/invoices` |
+
+## Integrations
+
+AI draft generation requires an operator-configured provider.
+
+| Operation | Method and path |
+| --- | --- |
+| [Provider configuration status](/api-reference/provider-configuration-status) | `GET /v1/integrations` |
+| [Generate a structured draft](/api-reference/generate-a-structured-draft) | `POST /v1/ai/template` |
 
 ## Retry a submission
 
 Send an `Idempotency-Key` header with a stable value for each logical generation. Use 1–128 letters, numbers, periods, underscores, colons or hyphens. Retry with the same workspace key scope and identical JSON payload, preserving property order. A duplicate returns the existing job ID without consuming another document unit. Reusing the key with a different payload returns **409**.
-
-## Templates
-
-| Method | Endpoint |
-| --- | --- |
-| `GET` | `/v1/library` |
-| `GET` | `/v1/templates` |
-| `POST` | `/v1/templates` |
-| `GET` | `/v1/templates/{id}` |
-| `PUT` | `/v1/templates/{id}` |
-| `POST` | `/v1/templates/{id}/publish` |
-| `GET` | `/v1/templates/{id}/versions` |
-
-Starter layouts are public. Workspace templates and immutable versions require authentication.
-
-## Workspace and settings
-
-| Method | Endpoint |
-| --- | --- |
-| `POST` | `/v1/auth/register` |
-| `POST` | `/v1/auth/login` |
-| `POST` | `/v1/auth/logout` |
-| `GET` | `/v1/account` |
-| `GET` | `/v1/keys` |
-| `POST` | `/v1/keys` |
-| `DELETE` | `/v1/keys/{id}` |
-| `GET` | `/v1/webhook` |
-| `PUT` | `/v1/webhook` |
-| `DELETE` | `/v1/webhook` |
-| `GET` | `/v1/storage` |
-| `PUT` | `/v1/storage` |
-| `DELETE` | `/v1/storage` |
-| `GET` | `/v1/integrations` |
-| `POST` | `/v1/ai/template` |
-| `POST` | `/v1/billing/test-checkout` |
-| `POST` | `/v1/preview-image` |
-
-Managing keys, webhook and bucket settings requires a [signed-in account session](/authentication/). AI generation and test checkout additionally require operator-configured provider credentials.
 
 ## Common errors
 
@@ -74,7 +119,3 @@ Managing keys, webhook and bucket settings requires a [signed-in account session
 | 503 | Check operator configuration or service availability before retrying. |
 
 A **202** response confirms admission. Use the job's terminal status to determine whether rendering and delivery succeeded.
-
-## Review API changes
-
-The generated schema includes 1.1 review operations. Run those examples against the matching build until its production release. [Read the migration guide](/pdfshift-migration).
