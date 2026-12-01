@@ -1,0 +1,49 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DocKiln",
+  "colors": {
+    "primary": "#186453",
+    "light": "#3ecf8e",
+    "dark": "#186453"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "quickstart",
+          "authentication"
+        ]
+      },
+      {
+        "group": "Build documents",
+        "pages": [
+          "templates",
+          "generation",
+          "delivery"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "api",
+          "deployment"
+        ]
+      },
+      {
+        "group": "API playground",
+        "openapi": "openapi.json"
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Open workspace",
+      "href": "https://dockiln.vercel.app/app"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+---
+title: API reference
+description: Look up the REST endpoints, retry rules and responses used by DocKiln clients.
+---
+
+The paths below come directly from the repository's [OpenAPI specification](/openapi.json). Use the origin of your DocKiln instance. Client requests and errors use JSON. File downloads return binary content.
+
+## Documents and usage
+
+| Method | Endpoint |
+| --- | --- |
+| `GET` | `/v1/usage` |
+| `GET` | `/v1/documents` |
+| `POST` | `/v1/documents` |
+| `GET` | `/v1/documents/{id}` |
+| `GET` | `/v1/documents/{id}/pdf` |
+| `GET` | `/v1/documents/{id}/file` |
+| `GET` | `/v1/documents/{id}/link` |
+
+History returns up to 100 jobs, newest first. To request older records, pass a Unix millisecond timestamp as the `before` query parameter. The quota counts accepted jobs for the workspace in the current UTC calendar month. Read `GET /v1/usage` for this instance's limit and reset time.
+
+## Retry a submission
+
+Send an `Idempotency-Key` header with a stable value for each logical generation. Use 1–128 letters, numbers, periods, underscores, colons or hyphens. Retry with the same workspace key scope and identical JSON payload, preserving property order. A duplicate returns the existing job ID without consuming another document unit. Reusing the key with a different payload returns **409**.
+
+## Templates
+
+| Method | Endpoint |
+| --- | --- |
+| `GET` | `/v1/library` |
+| `GET` | `/v1/templates` |
+| `POST` | `/v1/templates` |
+| `GET` | `/v1/templates/{id}` |
+| `PUT` | `/v1/templates/{id}` |
+| `POST` | `/v1/templates/{id}/publish` |
+| `GET` | `/v1/templates/{id}/versions` |
+
+Starter layouts are public. Workspace templates and immutable versions require authentication.
+
+## Workspace and settings
+
+| Method | Endpoint |
+| --- | --- |
+| `POST` | `/v1/auth/register` |
+| `POST` | `/v1/auth/login` |
+| `POST` | `/v1/auth/logout` |
+| `GET` | `/v1/account` |
+| `GET` | `/v1/keys` |
+| `POST` | `/v1/keys` |
+| `DELETE` | `/v1/keys/{id}` |
+| `GET` | `/v1/webhook` |
+| `PUT` | `/v1/webhook` |
+| `DELETE` | `/v1/webhook` |
+| `GET` | `/v1/storage` |
+| `PUT` | `/v1/storage` |
+| `DELETE` | `/v1/storage` |
+| `GET` | `/v1/integrations` |
+| `POST` | `/v1/ai/template` |
+| `POST` | `/v1/billing/test-checkout` |
+| `POST` | `/v1/preview-image` |
+
+Managing keys, webhook and bucket settings requires a [signed-in account session](/authentication/). AI generation and test checkout additionally require operator-configured provider credentials.
+
+## Common errors
+
+| Status | What to do |
+| --- | --- |
+| 400 / 413 | Correct malformed JSON or reduce the request size. |
+| 401 / 403 | Verify the credential. Use a signed-in session for account settings. |
+| 404 | Check the ID and confirm the resource belongs to this workspace. |
+| 409 | Check publication state, stale draft revision, job readiness or idempotency conflict. |
+| 422 | Read the JSON `error` message and correct the supplied fields. |
+| 429 | For a per-minute rate limit, wait for `Retry-After`. For monthly quota exhaustion, inspect `/v1/usage` and its reset time. |
+| 503 | Check operator configuration or service availability before retrying. |
+
+A **202** response confirms admission. Use the job's terminal status to determine whether rendering and delivery succeeded.
