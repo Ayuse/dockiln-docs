@@ -23,7 +23,8 @@
         "pages": [
           "templates",
           "generation",
-          "delivery"
+          "delivery",
+          "pdfshift-migration"
         ]
       },
       {

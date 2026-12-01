@@ -22,3 +22,7 @@ Configure a public HTTPS receiver in workspace Settings and save the signing sec
 3. Parse the verified payload. Deduplicate its event ID in the same transaction as your side effect, then acknowledge with a 2xx response.
 
 Delivery retries keep the event ID stable and sign each attempt again. Retries use delays of 5 seconds, 30 seconds, 2 minutes and 10 minutes. The fifth failed attempt is terminal. Settings shows the most recent deliveries and their attempt counts. Webhook redirects are rejected.
+
+## Additional customer destinations in the review build
+
+The 1.1 review build adds R2 and customer GCS delivery, expiring outputs and per-job signed callbacks. [Configure private delivery](/pdfshift-migration#protect-and-deliver-output).

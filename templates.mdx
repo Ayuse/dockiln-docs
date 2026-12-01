@@ -43,3 +43,7 @@ Omit `version` to use the current publication. Omit `data` to use that version's
 ## Coordinate concurrent edits
 
 Read the template's `updated` value. Send it in the `If-Unmodified-Since-Version` header on save or publish. A stale value returns **409**. Reload the draft and review the competing edits before trying again. `GET /v1/templates/{id}/versions` lists the published definitions.
+
+## HTML templates in the review build
+
+The 1.1 review build also accepts HTML templates with escaped data slots, iteration, conditions, stable slugs and immutable published versions. [See the HTML template example](/pdfshift-migration#reuse-html-with-json-data).

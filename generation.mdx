@@ -54,3 +54,7 @@ Use `og` for 1200 × 630, `square` for 1080 × 1080 or `story` for 1080 × 1920.
 | `css` | Additional CSS applied inside the isolated browser |
 
 Invalid options return **422** before admission. A missing selector can instead produce a failed job after admission. Read the job's `error` field. All output formats share a 16 MiB render limit.
+
+## Review build rendering controls
+
+The 1.1 review build adds custom print dimensions, ranges, styled page bands, PDF protection, image crops and bounded opt-in dynamic rendering. [Read the migration guide](/pdfshift-migration).
