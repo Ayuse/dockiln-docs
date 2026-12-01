@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "DocKiln",
   "colors": {
-    "primary": "#186453",
-    "light": "#3ecf8e",
-    "dark": "#186453"
+    "primary": "#C2410C",
+    "light": "#FF8A4C",
+    "dark": "#FF651A"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -45,5 +45,13 @@
       "label": "Open workspace",
       "href": "https://dockiln.vercel.app/app"
     }
+  },
+  "logo": {
+    "light": "/brand/logo-light.svg",
+    "dark": "/brand/logo-dark.svg",
+    "href": "https://dockiln.vercel.app"
+  },
+  "metadata": {
+    "og:image": "https://doc-kiln.mintlify.site/brand/social-card.png"
   }
 }
