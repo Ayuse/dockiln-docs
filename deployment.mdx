@@ -13,7 +13,7 @@ docker compose up --build -d
 curl -fsS http://localhost:3000/health
 ```
 
-Open [the workspace](https://dockiln.vercel.app/app) on the local origin. Compose starts the application, a worker and an isolated renderer. The app and worker share SQLite WAL and a document volume. The renderer uses a Unix socket and has no network interface for outbound requests. `DOCKILN_PORT` changes the published port; set `APP_ORIGIN` accordingly.
+Open [the workspace](https://dockiln.io/app) on the local origin. Compose starts the application, a worker and an isolated renderer. The app and worker share SQLite WAL and a document volume. The renderer uses a Unix socket and has no network interface for outbound requests. `DOCKILN_PORT` changes the published port; set `APP_ORIGIN` accordingly.
 
 ## Publish the documentation
 
