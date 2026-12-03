@@ -5,7 +5,7 @@ description: Keep the layout in a published template and send just the data that
 
 ## Create a draft
 
-Open **Templates** in the [workspace](https://dockiln.vercel.app/app) and choose a starter, such as Invoice, Quote, Certificate or Shipping label. Edit the layout alongside the sample data and preview. **Save** updates the draft. **Publish** creates an immutable numbered version that generation requests can use.
+Open **Templates** in the [workspace](https://dockiln.io/app) and choose a starter, such as Invoice, Quote, Certificate or Shipping label. Edit the layout alongside the sample data and preview. **Save** updates the draft. **Publish** creates an immutable numbered version that generation requests can use.
 
 For the API equivalent, `GET /v1/library` returns starter definitions. Submit a complete definition as the JSON body of `POST /v1/templates`. Save later edits with `PUT /v1/templates/{id}` and publish with `POST /v1/templates/{id}/publish`. The create and save operations receive the definition itself. The create response includes the new template ID.
 
