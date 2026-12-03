@@ -5,12 +5,12 @@ description: Submit a small HTML document, follow its job and save the PDF. This
 
 ## Connect to a workspace
 
-Open the [workspace](https://dockiln.vercel.app/app), sign in and choose **Settings → API keys → Create key**. Copy the key when it appears. For local development, [start the Docker stack](/deployment/#run-locally) first.
+Open the [workspace](https://dockiln.io/app), sign in and choose **Settings → API keys → Create key**. Copy the key when it appears. For local development, [start the Docker stack](/deployment/#run-locally) first.
 
 Set the instance URL to the origin you use in your browser. For the hosted service:
 
 ```bash title="Terminal"
-export DOCKILN_URL=https://dockiln.vercel.app
+export DOCKILN_URL=https://dockiln.io
 read -rsp 'Workspace API key: ' DOCKILN_API_KEY; echo
 export DOCKILN_API_KEY
 ```
@@ -53,4 +53,4 @@ Open `order.pdf`. The first page should read **Order confirmed** and show **Orde
 
 ## Use it in an application
 
-Submit requests from your server so the workspace key stays private. The [Next.js invoice guide](https://dockiln.vercel.app/guides/nextjs-invoice) and [Node client example](https://dockiln.vercel.app/examples/client.mjs) show how to integrate submission, bounded polling and downloads. Use [idempotency keys](/api/#retry-a-submission) when retrying a submission.
+Submit requests from your server so the workspace key stays private. The [Next.js invoice guide](https://dockiln.io/guides/nextjs-invoice) and [Node client example](https://dockiln.io/examples/client.mjs) show how to integrate submission, bounded polling and downloads. Use [idempotency keys](/api/#retry-a-submission) when retrying a submission.
