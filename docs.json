@@ -147,15 +147,15 @@
     "primary": {
       "type": "button",
       "label": "Open workspace",
-      "href": "https://dockiln.vercel.app/app"
+      "href": "https://dockiln.io/app"
     }
   },
   "logo": {
     "light": "/brand/logo-light.svg",
     "dark": "/brand/logo-dark.svg",
-    "href": "https://dockiln.vercel.app"
+    "href": "https://dockiln.io"
   },
   "metadata": {
-    "og:image": "https://doc-kiln.mintlify.site/brand/social-card.png"
+    "og:image": "https://docs.dockiln.io/brand/social-card.png"
   }
 }
