@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dockiln.vercel.app",
+      "url": "https://dockiln.io",
       "description": "DocKiln hosted API"
     }
   ],
